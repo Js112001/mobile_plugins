@@ -8,4 +8,8 @@ class SystemMonitor {
   Future<String?> getDeviceModel() {
     return SystemMonitorPlatform.instance.getDeviceModel();
   }
+
+  Future<int?> getBatteryLevel() {
+    return SystemMonitorPlatform.instance.getBatteryLevel();
+  }
 }

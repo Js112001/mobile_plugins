@@ -30,4 +30,8 @@ abstract class SystemMonitorPlatform extends PlatformInterface {
   Future<String?> getDeviceModel() {
     throw UnimplementedError('getDeviceModel() has not been implemented.');
   }
+
+  Future<int?> getBatteryLevel() {
+    throw UnimplementedError('getDeviceModel() has not been implemented.');
+  }
 }

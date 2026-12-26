@@ -58,19 +58,23 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
   String _deviceModel = "Unknown";
+  String _batteryLevel = "Unknown";
 
   final systemMonitor = SystemMonitor();
 
   Future<void> initializeSystemMonitor() async {
     String? deviceModel;
+    int? batteryLevel;
     try {
       deviceModel = await systemMonitor.getDeviceModel();
+      batteryLevel = await systemMonitor.getBatteryLevel();
     } on PlatformException {
       deviceModel = 'Failed to get device model.';
     }
 
     setState(() {
       _deviceModel = deviceModel ?? "Unknown";
+      _batteryLevel = batteryLevel != null ? "$batteryLevel%" : "Not Available";
     });
   }
 
@@ -98,6 +102,7 @@ class _MyHomePageState extends State<MyHomePage> {
           mainAxisAlignment: .center,
           children: [
             Text('Android device Model $_deviceModel'),
+            Text('Battery level is $_batteryLevel'),
           ],
         ),
       ),

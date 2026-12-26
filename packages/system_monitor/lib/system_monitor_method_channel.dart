@@ -20,4 +20,10 @@ class MethodChannelSystemMonitor extends SystemMonitorPlatform {
     final model = await methodChannel.invokeMethod<String>('getDeviceModel');
     return model;
   }
+
+  @override
+  Future<int?> getBatteryLevel() async {
+    final level = await methodChannel.invokeMethod<int>('getBatteryLevel');
+    return level;
+  }
 }
